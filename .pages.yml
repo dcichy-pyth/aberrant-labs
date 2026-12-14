@@ -56,6 +56,9 @@ content:
       - name: instagramUrl
         label: Instagram URL
         type: string
+      - name: contactEmail
+        label: Contact Email
+        type: string
       - name: footerTagline
         label: Footer Tagline
         type: string

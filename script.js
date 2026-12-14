@@ -121,35 +121,62 @@
     }
   });
 
-  // DM Request Draft Builder (100% static — copies formatted message for Instagram or Etsy DM)
+  // Request Draft Builder (100% static — sends via email or copies formatted message for Instagram/Etsy DM)
   const form = document.getElementById('inquiry-form');
   const statusEl = document.getElementById('form-status');
-  let activeHandle = '@aberrant_labs';
+  const copyDraftBtn = document.getElementById('copy-draft');
+  let activeHandle = '@aberrant.labs';
+  let activeEmail = 'info.aberrantlabs@gmail.com';
+
+  const buildDraft = () => {
+    if (!form) return null;
+    const interest = form.interest.value;
+    const occasion = form.occasion.value.trim();
+    const details = form.details.value.trim();
+
+    if (!details) {
+      if (statusEl) {
+        statusEl.textContent = 'Please add a few details about your scent or custom batch request.';
+      }
+      return null;
+    }
+
+    const subject = `Aberrant Labs Inquiry — ${interest}`;
+    const body = [
+      `Hi Aberrant Labs! I'd love to inquire about: ${interest}.`,
+      occasion ? `Occasion / Inspiration: ${occasion}` : null,
+      `Details: ${details}`,
+    ]
+      .filter(Boolean)
+      .join('\n');
+
+    return { subject, body };
+  };
 
   if (form) {
-    form.addEventListener('submit', async (event) => {
+    form.addEventListener('submit', (event) => {
       event.preventDefault();
-      const interest = form.interest.value;
-      const occasion = form.occasion.value.trim();
-      const details = form.details.value.trim();
+      const draft = buildDraft();
+      if (!draft) return;
 
-      if (!details) {
-        if (statusEl) {
-          statusEl.textContent = 'Please add a few details about your scent or custom batch request.';
-        }
-        return;
+      const mailtoUrl = `mailto:${activeEmail}?subject=${encodeURIComponent(
+        draft.subject
+      )}&body=${encodeURIComponent(draft.body)}`;
+      window.location.href = mailtoUrl;
+
+      if (statusEl) {
+        statusEl.textContent = `Opening email draft to ${activeEmail}.`;
       }
+    });
+  }
 
-      const lines = [
-        `Hi Aberrant Labs! I'd love to inquire about: ${interest}.`,
-        occasion ? `Occasion / Inspiration: ${occasion}` : null,
-        `Details: ${details}`,
-      ].filter(Boolean);
-
-      const draft = lines.join('\n');
+  if (copyDraftBtn) {
+    copyDraftBtn.addEventListener('click', async () => {
+      const draft = buildDraft();
+      if (!draft) return;
 
       try {
-        await navigator.clipboard.writeText(draft);
+        await navigator.clipboard.writeText(draft.body);
         if (statusEl) {
           statusEl.textContent = `Message copied — paste it into a DM to ${activeHandle} or on Etsy.`;
         }
@@ -355,6 +382,9 @@
       if (site && site.instagramHandle) {
         activeHandle = site.instagramHandle;
       }
+      if (site && site.contactEmail) {
+        activeEmail = site.contactEmail;
+      }
 
       document.querySelectorAll('[data-cms]').forEach((el) => {
         const val = getByPath(data, el.getAttribute('data-cms'));
@@ -367,6 +397,13 @@
         const val = getByPath(data, el.getAttribute('data-cms-href'));
         if (typeof val === 'string' && val.length > 0) {
           el.setAttribute('href', val);
+        }
+      });
+
+      document.querySelectorAll('[data-cms-mailto]').forEach((el) => {
+        const val = getByPath(data, el.getAttribute('data-cms-mailto'));
+        if (typeof val === 'string' && val.length > 0) {
+          el.setAttribute('href', `mailto:${val}`);
         }
       });
 
