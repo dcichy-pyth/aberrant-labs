@@ -1,0 +1,185 @@
+media:
+  input: assets/images
+  output: /assets/images
+
+content:
+  - name: site
+    label: Hero & Links
+    type: file
+    path: content/site.json
+    fields:
+      - name: brandName
+        label: Brand Name
+        type: string
+      - name: brandSubtitle
+        label: Header Subtitle
+        type: string
+      - name: heroEyebrow
+        label: Hero Top Line
+        type: string
+      - name: crestImage
+        label: Crest Logo Image
+        type: image
+      - name: heroTagline
+        label: Main Tagline
+        type: string
+      - name: heroLead
+        label: Hero Intro Paragraph
+        type: text
+      - name: primaryCtaLabel
+        label: Primary Button Text
+        type: string
+      - name: primaryCtaUrl
+        label: Primary Button Link
+        type: string
+      - name: secondaryCtaLabel
+        label: Secondary Button Text
+        type: string
+      - name: benchImage
+        label: Workbench Hero Photo
+        type: image
+      - name: benchCaptionLeft
+        label: Workbench Caption (Left)
+        type: string
+      - name: benchCaptionRight
+        label: Workbench Caption (Right)
+        type: string
+      - name: etsyUrl
+        label: Etsy Store URL
+        type: string
+      - name: etsyDisplay
+        label: Etsy Display Text
+        type: string
+      - name: instagramHandle
+        label: Instagram Handle
+        type: string
+      - name: instagramUrl
+        label: Instagram URL
+        type: string
+      - name: footerTagline
+        label: Footer Tagline
+        type: string
+
+  - name: apothecary
+    label: About (The Apothecary)
+    type: file
+    path: content/apothecary.json
+    fields:
+      - name: eyebrow
+        label: Section Label
+        type: string
+      - name: title
+        label: Section Heading
+        type: string
+      - name: intro
+        label: Intro Paragraph
+        type: text
+      - name: pillars
+        label: Feature Cards
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Top Accent Label
+            type: string
+          - name: title
+            label: Card Heading
+            type: string
+          - name: description
+            label: Description
+            type: text
+
+  - name: collections
+    label: Products & Goods
+    type: file
+    path: content/collections.json
+    fields:
+      - name: eyebrow
+        label: Section Label
+        type: string
+      - name: title
+        label: Section Heading
+        type: string
+      - name: introPrefix
+        label: Intro Text (Before Etsy Link)
+        type: string
+      - name: introSuffix
+        label: Intro Text (After Etsy Link)
+        type: string
+      - name: featured
+        label: Featured Product Cards
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: Product Photo
+            type: image
+          - name: imageAlt
+            label: Photo Description (Alt Text)
+            type: string
+          - name: category
+            label: Category Label
+            type: string
+          - name: tag
+            label: Badge Text
+            type: string
+          - name: title
+            label: Product Title
+            type: string
+          - name: tagline
+            label: Italic Tagline
+            type: string
+          - name: description
+            label: Description
+            type: text
+          - name: linkLabel
+            label: Link Text
+            type: string
+          - name: linkUrl
+            label: Link URL (use #bespoke for DM section or your Etsy link)
+            type: string
+          - name: prefillInterest
+            label: Pre-selected DM Topic (optional, used if link is #bespoke)
+            type: string
+      - name: alsoLabel
+        label: Additional Goods Heading
+        type: string
+      - name: alsoItems
+        label: Additional Goods List
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Item Name
+            type: string
+          - name: description
+            label: Short Description
+            type: text
+      - name: alsoCtaLabel
+        label: Bottom Etsy Button Text
+        type: string
+
+  - name: bespoke
+    label: Custom & Dupes
+    type: file
+    path: content/bespoke.json
+    fields:
+      - name: eyebrow
+        label: Section Label
+        type: string
+      - name: title
+        label: Section Heading
+        type: string
+      - name: intro
+        label: Intro Paragraph
+        type: text
+      - name: formTitle
+        label: Draft Box Title
+        type: string
+      - name: formSubtitle
+        label: Draft Box Subtitle
+        type: string
+      - name: interestOptions
+        label: Dropdown Inquiry Topics
+        type: string
+        list: true

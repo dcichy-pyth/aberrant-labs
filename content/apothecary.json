@@ -1,0 +1,22 @@
+{
+  "eyebrow": "I · The Apothecary",
+  "title": "Where Science Meets the Curious",
+  "intro": "Founded by a chemist, Aberrant Labs brings old-world apothecary atmosphere to small-batch formulations for body and home—blending thoughtful chemistry with botanical character, amber glass vessels, and candlelight warmth.",
+  "pillars": [
+    {
+      "label": "Specimen I",
+      "title": "Formulated by a Chemist",
+      "description": "Small-batch perfumes, body care, and candles developed with laboratory attention to detail and crafted for everyday enjoyment."
+    },
+    {
+      "label": "Specimen II",
+      "title": "Body & Home",
+      "description": "From clean botanical body oils, exfoliating scrubs, and artisan soaps to hand-wrapped ambient taper candles for the table."
+    },
+    {
+      "label": "Specimen III",
+      "title": "Custom Formulations",
+      "description": "Looking for a tailored scent, bespoke party favors, or custom fragrance dupes? Direct message us to craft something unique."
+    }
+  ]
+}

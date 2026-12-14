@@ -1,0 +1,60 @@
+{
+  "eyebrow": "II · Experimental Goods",
+  "title": "Small-Batch Collections",
+  "introPrefix": "Browse our signature goods on ",
+  "introSuffix": ", or reach out directly for bespoke batches.",
+  "featured": [
+    {
+      "image": "/assets/images/body-oils.jpg",
+      "imageAlt": "Aberrant Labs amber glass apothecary pump bottle surrounded by dried roses, lavender, and glass beakers — Brewed for the Everyday, Clean Botanical Body Oils",
+      "category": "Body Care",
+      "tag": "Small Batch",
+      "title": "Botanical Body Oils",
+      "tagline": "Brewed for the Everyday",
+      "description": "Clean botanical body oils housed in vintage-labeled amber apothecary glass—formulated by a chemist for daily ritual.",
+      "linkLabel": "Shop on Etsy",
+      "linkUrl": "https://aberrantlabs.etsy.com",
+      "prefillInterest": ""
+    },
+    {
+      "image": "/assets/images/candles.jpg",
+      "imageAlt": "Pair of cream taper candles wrapped in Aberrant Labs engraved bands beside glass distillation apparatus and a glowing round flask on dark wood",
+      "category": "Home Ambience",
+      "tag": "Small Batch",
+      "title": "Ambient Candles",
+      "tagline": "Where Science Meets the Curious",
+      "description": "Cream taper candles wrapped in engraved Aberrant Labs bands and small-batch ambient candles made to cast a warm, atmospheric glow.",
+      "linkLabel": "Shop on Etsy",
+      "linkUrl": "https://aberrantlabs.etsy.com",
+      "prefillInterest": ""
+    },
+    {
+      "image": "/assets/images/fragrances.jpg",
+      "imageAlt": "Amber perfume bottles with amber resin, dried roses, star anise, glass pipettes, and handwritten formula notes — Bespoke Fragrances, DM for Custom Scents and Party Favors",
+      "category": "Perfumery",
+      "tag": "Custom & Dupes",
+      "title": "Bespoke Fragrances",
+      "tagline": "Custom Scents & Party Favors",
+      "description": "Small-batch perfumes, bespoke event favors, and custom fragrance dupes blended to order in amber apothecary bottles.",
+      "linkLabel": "Request via DM",
+      "linkUrl": "#bespoke",
+      "prefillInterest": "Bespoke Scents & Fragrance Dupes"
+    }
+  ],
+  "alsoLabel": "Also Crafted in the Lab & Available on Etsy",
+  "alsoItems": [
+    {
+      "title": "Exfoliating Scrubs",
+      "description": "Small-batch body scrubs crafted for everyday skin care rituals."
+    },
+    {
+      "title": "Artisan Soaps",
+      "description": "Chemist-formulated bar soaps made in small apothecary batches."
+    },
+    {
+      "title": "Small-Batch Perfumes",
+      "description": "Signature scents and custom fragrance dupes in amber glass."
+    }
+  ],
+  "alsoCtaLabel": "Visit aberrantlabs.etsy.com"
+}
